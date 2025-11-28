@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Reminder</title>
+</head>
+<body>
+
+<h2>Student Birthday Reminder</h2>
+
+<div id="output"></div>
+
+<script>
+    // Student list with DOB
+    const students = [
+        { name: "Rahul", dob: "2003-11-28" },
+        { name: "Sneha", dob: "2004-03-15" },
+        { name: "Aman", dob: "2003-11-28" }
+    ];
+
+    let out = "<h3>Student List:</h3>";
+    out += "<ul>";
+
+    let today = new Date();
+    let tMonth = today.getMonth() + 1;
+    let tDate = today.getDate();
+
+    let birthdayFound = false;
+
+    students.forEach(s => {
+        let d = new Date(s.dob);
+        let bMonth = d.getMonth() + 1;
+        let bDate = d.getDate();
+
+        if (bMonth === tMonth && bDate === tDate) {
+            out += <li><b>${s.name}</b> 🎉 (Birthday Today!)</li>;
+            birthdayFound = true;
+        } else {
+            out += <li>${s.name}</li>;
+        }
+    });
+
+    out += "</ul>";
+
+    if (!birthdayFound) {
+        out += "<p><b>No birthdays today.</b></p>";
+    }
+
+    document.getElementById("output").innerHTML = out;
+</script>
+
+</body>
+</html>
